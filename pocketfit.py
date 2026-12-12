@@ -82,7 +82,13 @@ def main():
         files = {}
         for line in (ROOT / "SHA256SUMS").read_text().splitlines():
             expected, name = line.split()
-            files[name] = fetch(name, f"{RELEASE}/{name}", expected)
+            if name == "pocketfit_cdsp.ko":
+                module = ROOT / "prebuilt" / name
+                if digest(module) != expected:
+                    raise RuntimeError(f"Checksum mismatch for bundled module: {module}")
+                files[name] = module
+            else:
+                files[name] = fetch(name, f"{RELEASE}/{name}", expected)
         with zipfile.ZipFile(fetch("runtime.aar", AAR, AAR_SHA)) as archive:
             for name in LIBS:
                 files[name] = CACHE / name

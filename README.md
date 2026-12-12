@@ -13,4 +13,4 @@ python pocketfit.py --serial SERIAL install
 
 看到 **PASS · 256/256** 就成功了。默认使用 `xsu`；用 Magisk 请加 `--root su`。重启后把 `install` 换成 `test` 再跑一次。
 
-[支持的固件、接入自己的程序和源码构建](DETAILS.md)
+[预编译内核模块](prebuilt/pocketfit_cdsp.ko) · [支持的固件、接入自己的程序和源码构建](DETAILS.md)
